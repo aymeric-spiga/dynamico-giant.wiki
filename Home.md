@@ -13,4 +13,7 @@ laplacien itéré: hyperviscosity
 - tau_graddiv,tau_gradrot,tau_divgrad: periode (plus c'est petit, plus la dissipation est efficace)
 - nitergdiv,nitergrot,niterdivgrad: ordre du laplacien (plus c'est grand, plus on dissipe sélectivement les petites échelles)
 
+### comment comparer deux fichiers? file1.nc file2.nc
+ncdiff file1.nc file2.nc output.nc
+
 
