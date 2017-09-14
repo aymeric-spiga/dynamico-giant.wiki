@@ -6,6 +6,7 @@ le temps radiatif est beaucoup plus long sur les géantes
 ### comment changer la rotation?
 dans saturn_const.def, changer le taux de rotation
 jamais testé avec 0, mais pourrait créer des problèmes (ex: beta)
+*vérifier que omega dans saturn_const.def n'intervient pas dans la physique*
 
 ### la dissipation c'est où?
 laplacien itéré: hyperviscosity
