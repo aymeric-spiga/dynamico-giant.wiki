@@ -1,0 +1,15 @@
+Welcome to the dynamico-giant wiki!
+
+### pourquoi diurnal=.false.
+le temps radiatif est beaucoup plus long sur les géantes
+
+### comment changer la rotation?
+dans saturn_const.def, changer le taux de rotation
+jamais testé avec 0, mais pourrait créer des problèmes (ex: beta)
+
+### la dissipation c'est où?
+laplacien itéré: hyperviscosity
+- tau_graddiv,tau_gradrot,tau_divgrad: periode (plus c'est petit, plus la dissipation est efficace)
+- nitergdiv,nitergrot,niterdivgrad: ordre du laplacien (plus c'est grand, plus on dissipe sélectivement les petites échelles)
+
+
