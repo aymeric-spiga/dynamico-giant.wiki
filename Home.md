@@ -16,7 +16,7 @@ laplacien itéré: hyperviscosity
 ## comment comparer deux fichiers? file1.nc file2.nc
 ncdiff file1.nc file2.nc output.nc
 
-## comment coller deux fichiers file1.nc file2.nc file3.nc
+## comment coller plusieurs fichiers file1.nc file2.nc file3.nc
 ncrcat file1.nc file2.nc file3.nc output.nc
 avec juste la vitesse u et v
 ncrcat -v u -v v file1.nc file2.nc file3.nc output.nc
