@@ -24,12 +24,13 @@ dans context_lmdz_physics.xml il suffit de changer output_freq
 *attention* ts se comprend comme le pas de temps physique
 (voir donc dans run_icosa.def les paramètres dt et itau_physics pour le connaître)
 par exemple, pour des sorties tous les 20 jours Saturne 
+```xml
 <file id="histins"
       name="Xhistins"
       output_freq="40ts"
       type="one_file"
       enabled=".true.">
-
+```
 
 ## comment comparer deux fichiers? file1.nc file2.nc
 ncdiff file1.nc file2.nc output.nc
@@ -55,7 +56,7 @@ short = False
 includels = False
 charx = "-180,180"
 ispressure = False
-vartemp = "temp"
+vartemp = "temperature"
 outfile = "precast.nc"
 nopole = True
 ```
