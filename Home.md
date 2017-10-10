@@ -45,8 +45,8 @@ ncrcat file*.nc output.nc
 * mettre à jour planetoplot
 * utiliser precast.py dans planetoplot/examples/ppclass_additional/dynanalysis 
 * changer les options au début (il y a des exemples), exemple pour Saturne 
-
-`fileAP="Xhistins_42.nc"
+```python
+fileAP="Xhistins_42.nc"
 p_upper,p_lower,nlev = 4.0e2,2.5e5,40
 targetp1d = np.logspace(np.log10(p_lower),np.log10(p_upper),nlev)
 myp = planets.Saturn
@@ -57,4 +57,5 @@ charx = "-180,180"
 ispressure = False
 vartemp = "temp"
 outfile = "precast.nc"
-nopole = True`
+nopole = True
+```
