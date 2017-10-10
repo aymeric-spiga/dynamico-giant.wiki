@@ -60,3 +60,4 @@ vartemp = "temperature"
 outfile = "precast.nc"
 nopole = True
 ```
+* le résultat se trouve dans le fichier indiqué dans outfile
