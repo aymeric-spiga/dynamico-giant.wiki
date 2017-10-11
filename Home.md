@@ -43,7 +43,7 @@ avec tous les fichiers fileXXX.nc disponibles
 ncrcat file*.nc output.nc
 
 ## comment tracer les champs et divers diagnostics en moyenne zonale?
-* mettre à jour planetoplot
+* mettre à jour planetoplot et planets
 * utiliser precast.py dans planetoplot/examples/ppclass_additional/dynanalysis 
 * changer les options au début (il y a des exemples), exemple pour Saturne 
 ```python
@@ -60,4 +60,5 @@ vartemp = "temperature"
 outfile = "precast.nc"
 nopole = True
 ```
+* Il faut que apbp.txt soit présent !
 * le résultat se trouve dans le fichier indiqué dans outfile
