@@ -32,6 +32,18 @@ par exemple, pour des sorties tous les 20 jours Saturne
       enabled=".true.">
 ```
 
+## pas de radiatif et perturbations
+* faire descendre le modèle
+* modifier le code pour perturbations vitesse et pas température
+* compiler (voir README.md)
+* changer dans callphys.def (dans saturn et saturn/makestart)
+```
+callrad = .false.
+randompert = 1
+```
+* refaire les états initiaux (dans makestart)
+* faire un run court pour voir sur les spectres l'injection d'Ek
+
 ## comment comparer deux fichiers? file1.nc file2.nc
 ncdiff file1.nc file2.nc output.nc
 
