@@ -74,3 +74,8 @@ nopole = True
 ```
 * Il faut que apbp.txt soit présent !
 * le résultat se trouve dans le fichier indiqué dans outfile
+
+## bilan de moment cinétique
+
+check_conservation = detailed dans run_icosa.def
+Lebonnois et al. 2010
