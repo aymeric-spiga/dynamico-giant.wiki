@@ -77,5 +77,8 @@ nopole = True
 
 ## bilan de moment cinétique
 
-check_conservation = detailed dans run_icosa.def
+dans run_icosa.def
+```
+check_conservation = detailed 
+```
 Lebonnois et al. 2010
