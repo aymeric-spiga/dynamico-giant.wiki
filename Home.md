@@ -80,6 +80,7 @@ nopole = True
 dans run_icosa.def
 ```
 check_conservation = detailed 
+itau_check_conserv = 1
 ```
 
 S. Lebonnois, C. Covey, A. Grossman, H. Parish, G. Schubert, R. Walterscheid, P. Lauritzen, and C. Jablonowski. Angular momentum budget in General Circulation Models of superrotating atmospheres: A critical diagnostic. Journal of Geophysical Research (Planets), 117:E12004, 2012.
