@@ -80,8 +80,10 @@ nopole = True
 dans run_icosa.def
 ```
 check_conservation = detailed 
-itau_check_conserv = 1
+itau_check_conserv = 160
 ```
+
+le itau_check_conserv est comme itau_physics pour que la contribution de la physique à AAM ne soit pas nulle. de plus il est coûteux d'appeler les diagnostics trop souvent.
 
 S. Lebonnois, C. Covey, A. Grossman, H. Parish, G. Schubert, R. Walterscheid, P. Lauritzen, and C. Jablonowski. Angular momentum budget in General Circulation Models of superrotating atmospheres: A critical diagnostic. Journal of Geophysical Research (Planets), 117:E12004, 2012.
 
