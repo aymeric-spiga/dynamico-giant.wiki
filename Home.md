@@ -22,7 +22,7 @@ par exemple pour remapper sur du lat/lon à 360 pts en latitude et 720 pts en lo
 * refaire tourner le 1D
     - changer la pression ``psurf`` dans rcm1d.def
     - changer ``ichoice=1`` et changer ``tref`` (ex: 10b: 330K)
-* refaire tourner le 3D (avec makestart) en changeant ``preff`` dans ``saturn_const.def
+* refaire tourner le 3D (avec makestart) en changeant ``preff`` dans ``saturn_const.def``
    
 ## comment changer la fréquence de sortie des Xhistins.nc
 les commandes XIOS sont appelées depuis la physique (dans la config présente)
