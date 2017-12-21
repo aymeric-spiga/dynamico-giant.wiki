@@ -18,6 +18,12 @@ dans context_lmdz_physics.xml changer les paramètres ni_glo et nj_glo
 par exemple pour remapper sur du lat/lon à 360 pts en latitude et 720 pts en longitude (0.5°)
 <domain id="dom_regular" ni_glo="720" nj_glo="360" type="rectilinear">
 
+## comment changer le bottom du modele
+* refaire tourner le 1D
+    - changer la pression ``psurf`` dans rcm1d.def
+    - changer ``ichoice=1`` et changer ``tref`` (ex: 10b: 330K)
+* refaire tourner le 3D (avec makestart) en changeant ``preff`` dans ``saturn_const.def
+   
 ## comment changer la fréquence de sortie des Xhistins.nc
 les commandes XIOS sont appelées depuis la physique (dans la config présente)
 dans context_lmdz_physics.xml il suffit de changer output_freq
