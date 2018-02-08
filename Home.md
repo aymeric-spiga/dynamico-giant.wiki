@@ -42,11 +42,18 @@ par exemple, pour des sorties tous les 20 jours Saturne
 * faire descendre le modèle
 * modifier le code pour perturbations vitesse et pas température
 * compiler (voir README.md)
-* changer dans callphys.def (dans saturn et saturn/makestart)
+* changer dans callphys.def (dans saturn/makestart)
 ```
-callrad = .false.
+surfalbedo = 1.0
+surfemis = 0.0
+```
+* changer dans callphys.def (dans saturn **et** saturn/makestart)
+```
+corrk      = .false.
+enertest  = .true.
 randompert = 1
 ```
+* voir si on garde le flux interne ou non (```intheat```)
 * refaire les états initiaux (dans makestart)
 * faire un run court pour voir sur les spectres l'injection d'Ek
 
