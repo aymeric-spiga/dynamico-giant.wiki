@@ -3,6 +3,13 @@
 ## pourquoi diurnal=.false.
 le temps radiatif est beaucoup plus long sur les géantes
 
+## comment changer la fréquence d'appel à la physique?
+il faut changer à *deux endroits* en réglant la même valeur
+- dans run_icosa.def, changer itau_physics
+- dans run.def, changer iphysiq
+ces paramètres sont exprimés en pas de temps dynamique. 
+pour appeler la physique à chaque pas de temps dynamique, régler ces paramètres à 1
+
 ## comment changer la rotation?
 dans saturn_const.def, changer le taux de rotation
 jamais testé avec 0, mais pourrait créer des problèmes (ex: beta)
