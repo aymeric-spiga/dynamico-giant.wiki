@@ -25,6 +25,11 @@ dans context_lmdz_physics.xml changer les paramètres ni_glo et nj_glo
 par exemple pour remapper sur du lat/lon à 360 pts en latitude et 720 pts en longitude (0.5°)
 <domain id="dom_regular" ni_glo="720" nj_glo="360" type="rectilinear">
 
+## Forcer XIOS à écrire tous les ....
+Il faut utiliser l'attribut (ici par ex pour forcer l'écriture tous les ts (==time step) ; d'autres délais doivent être possible):
+```sync_freq="1ts"```
+dans le ```<file id=... .... >``` concerné. 
+
 ## comment changer le bottom du modele
 * refaire tourner le 1D
     - changer la pression ``psurf`` dans rcm1d.def
