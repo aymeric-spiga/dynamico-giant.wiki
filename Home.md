@@ -11,7 +11,7 @@ ces paramètres sont exprimés en pas de temps dynamique.
 pour appeler la physique à chaque pas de temps dynamique, régler ces paramètres à 1
 
 ## comment changer la résolution
-[https://github.com/aymeric-spiga/dynamico-giant/commit/f39e3b651c19cefb26da72ab77933520ff8f27f5](voir un exemple ici)
+[voir lien ici](https://github.com/aymeric-spiga/dynamico-giant/commit/f39e3b651c19cefb26da72ab77933520ff8f27f5)
 
 ## comment changer la rotation?
 dans saturn_const.def, changer le taux de rotation
