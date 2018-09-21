@@ -1,5 +1,8 @@
 ``Welcome to the dynamico-giant wiki!
 
+## pour debugger
+régler `info_level` à `100` dans le fichier `iodef.xml`
+
 ## pourquoi diurnal=.false.
 le temps radiatif est beaucoup plus long sur les géantes
 
