@@ -131,6 +131,8 @@ Broadwell 24 processurs sur 28 + 4 processeurs pour XIOS
 cas 1 est 3 min plus lent que cas 2 -- sur 2h20...!
 parce qu'on fait peu de sorties
 
-## Cas 40 noeuds
+## Optimisation
 
-Testé dans la branche https://github.com/aymeric-spiga/dynamico-giant/tree/work_61levels
+1. 40 noeuds au lieu de 50 noeuds, même temps de calcul...! Testé dans la branche https://github.com/aymeric-spiga/dynamico-giant/tree/work_61levels
+
+2. sync_freq=40ts doit être inclus sinon il n'est pas réglé et XIOS transfère tout à la fin du run ce qui prend du temps (et peut occasionner des problèmes de mémoire)
