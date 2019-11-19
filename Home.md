@@ -119,3 +119,13 @@ le itau_check_conserv est comme itau_physics pour que la contribution de la phys
 S. Lebonnois, C. Covey, A. Grossman, H. Parish, G. Schubert, R. Walterscheid, P. Lauritzen, and C. Jablonowski. Angular momentum budget in General Circulation Models of superrotating atmospheres: A critical diagnostic. Journal of Geophysical Research (Planets), 117:E12004, 2012.
 
 P. H. Lauritzen, J. T. Bacmeister, T. Dubos, S. Lebonnois, and M. A. Taylor. Held-Suarez simulations with the Community Atmosphere Model Spectral Element (CAM-SE) dynamical core: A global axial angular momentum analysis using Eulerian and floating Lagrangian vertical coordinates. Journal of Advances in Modeling Earth Systems, 6:129-140, 2014.
+
+## XIOS server ou client
+
+1) XIOS client `use_server=False`
+Broadwell 24 processeurs sur 28
+
+2) XIOS server `use_server=true`
+Broadwell 24 processurs sur 28 + 4 processeurs pour XIOS
+
+cas 1 3 min plus lent que cas 2 -- sur 2h20...!
