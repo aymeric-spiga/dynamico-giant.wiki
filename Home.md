@@ -135,4 +135,4 @@ parce qu'on fait peu de sorties
 
 1. 40 noeuds au lieu de 50 noeuds, même temps de calcul...! Testé dans la branche https://github.com/aymeric-spiga/dynamico-giant/tree/work_61levels
 
-2. sync_freq=40ts (ou multiple de, si 40ts est la fréquence d'écriture) doit être inclus sinon il n'est pas réglé et XIOS transfère tout à la fin du run ce qui prend du temps (et peut occasionner des problèmes de mémoire)
+2. `sync_freq=40ts` (ou multiple de, si 40ts est la fréquence d'écriture) doit être inclus sinon il n'est pas réglé et XIOS transfère tout à la fin du run ce qui prend du temps (et peut occasionner des problèmes de mémoire)
