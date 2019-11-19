@@ -128,4 +128,9 @@ Broadwell 24 processeurs sur 28
 2) XIOS server `use_server=true`
 Broadwell 24 processurs sur 28 + 4 processeurs pour XIOS
 
-cas 1 3 min plus lent que cas 2 -- sur 2h20...!
+cas 1 est 3 min plus lent que cas 2 -- sur 2h20...!
+parce qu'on fait peu de sorties
+
+## Cas 40 noeuds
+
+Testé dans la branche https://github.com/aymeric-spiga/dynamico-giant/tree/work_61levels
