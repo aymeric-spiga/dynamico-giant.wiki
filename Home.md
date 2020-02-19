@@ -140,8 +140,8 @@ parce qu'on fait peu de sorties
 ## Versions fonctionnelles de dynamico-giant
 
 ### Jupiter
-- XIOS~~~~~ revision 1583  
-- ICOSAGCM  revision 756  
-- IOIPSL    revision 339  
-- FCM_V1.2  revision 12  
-- Physics   revision 2228 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH)  
+- XIOS ....... revision 1583  
+- ICOSAGCM ... revision 756  
+- IOIPSL ..... revision 339  
+- FCM_V1.2 ... revision 12  
+- Physics .... revision 2228 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH)  
