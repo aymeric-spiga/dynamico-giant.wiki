@@ -139,8 +139,9 @@ parce qu'on fait peu de sorties
 
 ## Versions fonctionnelles de dynamico-giant
 
-Jupiter : - XIOS      1583  
-          - ICOSAGCM  756  
-          - IOIPSL    339  
-          - FCM_V1.2  12  
-          - PHYSICS   2228 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH)  
+**Jupiter** :
+- XIOS      1583  
+- ICOSAGCM  756  
+- IOIPSL    339  
+- FCM_V1.2  12  
+- PHYSICS   2228 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH)  
