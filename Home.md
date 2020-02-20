@@ -135,7 +135,7 @@ parce qu'on fait peu de sorties
 
 1. 40 noeuds au lieu de 50 noeuds, même temps de calcul...! Testé dans la branche https://github.com/aymeric-spiga/dynamico-giant/tree/work_61levels
 
-2. `sync_freq=40ts` (ou multiple de, si 40ts est la fréquence d'écriture) doit être inclus sinon il n'est pas réglé et XIOS transfère tout à la fin du run ce qui prend du temps (et peut occasionner des problèmes de mémoire)
+2. `sync_freq=40ts` (ou multiple de, si 40ts est la fréquence d'écriture) dans context_lmdz_physics.xml doit être inclus sinon il n'est pas réglé et XIOS transfère tout à la fin du run ce qui prend du temps (et peut occasionner des problèmes de mémoire)
 
 ## Versions fonctionnelles de dynamico-giant
 
@@ -144,4 +144,18 @@ parce qu'on fait peu de sorties
 - ICOSAGCM revision 756  
 - IOIPSL revision 339  
 - FCM_V1.2 revision 12  
-- Physics revision 2228 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH)  
+- Physics revision 2228 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH) 
+
+### Saturne (simulation de référence sur 61 niveaux) 
+- XIOS revision 1583  
+- ICOSAGCM revision 765  
+- IOIPSL revision 310  
+- FCM_V1.2 revision 12  
+- Physics revision 2005 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH) 
+
+### Saturne (simulation avec la GWD paramétrisation sur 61 niveaux) 
+- XIOS revision 1583  
+- ICOSAGCM revision 765  
+- IOIPSL revision 310  
+- FCM_V1.2 revision 12  
+- Physics revision 2213 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH)  
