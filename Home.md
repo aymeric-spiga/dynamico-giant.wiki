@@ -146,6 +146,11 @@ parce qu'on fait peu de sorties
 - FCM_V1.2 revision 12  
 - Physics revision 2228 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH) 
 
+### Saturne (référence Spiga 2020, à vérifier)
+DYNAMICO --> Revision: 756
+PHYSICS --> Revision: 2005
+XIOS --> Revision: 1583
+
 ### Saturne (simulation de référence sur 61 niveaux) 
 - XIOS revision 1583  
 - ICOSAGCM revision 765  
