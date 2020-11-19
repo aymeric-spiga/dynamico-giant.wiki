@@ -165,6 +165,20 @@ XIOS --> Revision: 1583
 - FCM_V1.2 revision 12  
 - Physics revision 2213 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH)  
 
+### Saturne (simulation sur 96 niveaux) 
+- XIOS revision 1583  
+- ICOSAGCM revision 765  
+- IOIPSL revision 431  
+- FCM_V1.2 revision 12  
+- Physics revision 2305 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH)
+
+### Saturne (simulation avec la GWD paramétrisation sur 96 niveaux) 
+- XIOS revision 1583  
+- ICOSAGCM revision 765  
+- IOIPSL revision 431  
+- FCM_V1.2 revision 12  
+- Physics revision 2403 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH)  
+
 ### Uranus & Neptune (Ciclad) 
 - XIOS revision 1944 
 - ICOSAGCM revision 765
