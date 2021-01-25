@@ -19,6 +19,17 @@ pour appeler la physique à chaque pas de temps dynamique, régler ces paramètr
 ## comment choisir le nombre de processeurs pour la résolution
 voir commentaires sur run_icosa.def
 
+```
+###########################################
+## There must be less MPIxOpenMP processes than the 10 x nsplit_i x nsplit_j tiles
+## typically for pure MPI runs, let nproc = 10 x nsplit_i x nsplit_j
+## it is better to have nbp/split >~ 10
+###########################################
+#### 40 noeuds de 24 processeurs = 960 procs
+nsplit_i=12
+nsplit_j=8
+```
+
 Ehouarn: 
 _Une règle à suivre est de ne pas faire des tuiles "trop petites" et donc de garder nbsplit_i et nbsplit_j tels que nbp/nbsplit >=10-15 (plutôt 15). Car il y a des calculs "redondants" faits sur les bords du domaine. Or si ton domaine est 10*10, le bord du domaine c'est 38% du domaine (38 points sur le bord pour 100 points en tout) alors que si ton domaine est 15*15, le bord du domaine n'est plus que 56/(15*15) = 25.7%. 56=2*15+2*13 (pour ne pas compter 2 fois les coins). On voudrait du coup des domaine les plus grand possible, clairement, mais il faut aussi voir que chaque domaine c'est nbp*nbp colonnes à résoudre sur ce même proc... Et c'est là ou il faut expérimenter un peu pour trouver l'optimum entre le nombre total de proc à employer et le gain effectif (temps total "facturé" au vu du nombre de procs monopolisés pour une simu donnée)._
 
