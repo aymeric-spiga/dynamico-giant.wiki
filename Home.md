@@ -207,7 +207,7 @@ XIOS --> Revision: 1583
 
 ### Uranus & Neptune (new version) 
 - XIOS revision 2203
-- ICOSAGCM revision (git)
+- ICOSAGCM revision (20/08/2021)
 - IOIPSL revision 450
 - FCM_V1.2 revision 12  
 - Physics revision 2555 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH) 
