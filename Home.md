@@ -212,6 +212,8 @@ XIOS --> Revision: 1583
 - FCM_V1.2 revision 12  
 - Physics revision 2555 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH) 
 
+works on 03/03/2022 for all HEAD
+
 ## Les fichiers d'architecture (Installation sur un nouveau cluster)
 En pratique LMDZ.COMMON, ICOSA_LMDZ et IOIPSL peuvent utiliser exactement le même fichier arch.fcm ; mais celui pour ICOSAGCM est légèrement différent (les %FPP_DEF diffèrent, peut-être aussi le %FPP). 
 
