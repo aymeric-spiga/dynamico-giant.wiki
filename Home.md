@@ -227,16 +227,21 @@ XIOS est écrit en C++, et pas en Fortran. Le fichier arch.fcm correspondant est
 
 ## Commencer une nouvelle simulation en utilisant le schéma des panaches thermiques
 1) Comme pour toutes nouvelles simulations, il faut commencer par un run 1D de plusieurs décennies permettant d'obtenir un profil de température (`temp_profile.txt`) et les coefficients ap et bp (`apbp.txt`) en équilibre radiatif-convectif pour la planète que l'on étudie. Ce run 1D s'effectue dans les dossiers jupiter1d, saturn1d, neptune1d et/ou uranus1d, avec ces options pour le callphys.def : 
-`  callrad = true`
+  
+  `callrad = true`
   `calladj = true`
 tous les autres mots clés à false (y compris `calltherm`). 
 
 2) Faire un "makestart" run : permet d'obtenir les fichiers restart à partir du profil de température initial. 
 Il s'agit du run dont l'état initial est le profil de température créé par run 1D (`temp_profile.txt` est appliquer à chaque point de grille horizontale du modèle). L'état initial est ainsi une planète isotherme horizontalement mais qui varie verticalement. 
 Pour ce run, aucun traceur ne va être utilisé dans le modèle. Néanmoins, il faut renseigner au modèle le nombre de traceurs que nous souhaitons utiliser avec le schéma des panaches thermiques afin qu'il puisse créer la dimension nq et le champ q dans les fichiers `restart_icosa.nc` et `restartfi.nc`. 
-dans **callphys.def** : `traceur = true`
+dans **callphys.def** : 
+
+                  `traceur = true`
 dans **run_icosa.def** : `nqtot = 2` (par exemple, h2o_vap et h2o_ice)
-dans **traceur.def** : `2`
+dans **traceur.def** : 
+                   
+                   `2`
                    `h2o_vap`
                    `h2o_ice`
 
@@ -246,7 +251,8 @@ Ici, nous ajoutons les profils pour chacun des traceurs dans les fichiers `resta
 4) Commencer la simulation :
 Il ne reste plus qu'à lancer la simulation 3D avec les nouveaux fichiers restart et les réglages suivant : 
 dans **callphys.def** :
-`                    traceur = true`
+
+                    `traceur = true`
                     `calltherm = true`
                     `# thermal plume model options:`
                     `divmpl = true`
@@ -258,13 +264,15 @@ dans **callphys.def** :
                     `alpha_max         = 0.7`
                     `fomass_max        = 0.5`
                     `pres_limit        = 2.e5`
-
                     `water           = true`
                     `watercond       = true`
                     `waterain        = true`
-                    `evaporator_prec = true`
+                    `evap_prec       = true`
+
 dans **run_icosa.def** : `nqtot = 2`
-dans **traceur.def** : `2`
+dans **traceur.def** :
+
+                   `2`
                    `h2o_vap`
                    `h2o_ice `
    
