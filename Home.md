@@ -222,3 +222,50 @@ En pratique LMDZ.COMMON, ICOSA_LMDZ et IOIPSL peuvent utiliser exactement le mê
 make_icosa_lmdz doit être lancé avec -arch_path ../ARCH puisque les arch.env et arch.path communs se trouvent dans ../ARCH (l'option -arch_path ne concerne d'ailleurs que les fichiers arch.env et arch.path; le fichier arch.fcm recherché sera toujours celui dans le "arch" de chacun des modèles. Donc il faut bien mettre pour chacun des quatre modèles (LMDZ.COMMON, ICOSA_LMDZ,IOIPSL et ICOSAGCM) le arch.fcm dans le sous-dossier arch/ du modèle correspondant. 
 
 XIOS est écrit en C++, et pas en Fortran. Le fichier arch.fcm correspondant est donc nécessairement différent de celui des quatre autres modèles. Pour créér ce arch.fcm, prendre exemple sur les fichiers .fcm déjà présent dans XIOS/arch/, avec une architecture similaire à celle du nouveau cluster. En particulier, il faut utiliser des versions de gcc/gfortran > 6+.
+
+
+
+## Commencer une nouvelle simulation en utilisant le schéma des panaches thermiques
+1) Comme pour toutes nouvelles simulations, il faut commencer par un run 1D de plusieurs décennies permettant d'obtenir un profil de température (temp_profile.txt) et les coefficients ap et bp (apbp.txt) en équilibre radiatif-convectif pour la planète que l'on étudie. Ce run 1D s'effectue dans les dossiers jupiter1d, saturn1d, neptune1d et/ou uranus1d, avec ces options pour le callphys.def : 
+- callrad = ## true
+- calladj = ## true
+tous les autres mots clés à false (y compris calltherm). 
+
+2) Faire un "makestart" run : permet d'obtenir les fichiers restart à partir du profil de température initial. 
+Il s'agit du run dont l'état initial est le profil de température créé par run 1D (temp_profile.txt est appliquer à chaque point de grille horizontale du modèle). L'état initial est ainsi une planète isotherme horizontalement mais qui varie verticalement. 
+Pour ce run, aucun traceur ne va être utilisé dans le modèle. Néanmoins, il faut renseigner au modèle le nombre de traceurs que nous souhaitons utiliser avec le schéma des panaches thermiques afin qu'il puisse créer la dimension nq et le champ q dans les fichiers restart_icosa.nc et restartfi.nc. 
+dans callphys.def : traceur = true
+dans run_icosa.def : nqtot = 2 (par exemple, h2o_vap et h2o_ice)
+dans traceur.def : 2
+                   h2o_vap
+                   h2o_ice
+
+3) Ajout des quantités pour chaque traceur.
+Ici, nous ajoutons les profils pour chacun des traceurs dans les fichiers restart_icosa.nc et restartfi.nc "à la main" en utilisant le programme python /processing_codes/tracer_settings.py pour obtenir des fichiers restart avec la bonne abondance d'eau dans le cas présent. 
+
+4) Commencer la simulation :
+Il ne reste plus qu'à lancer la simulation 3D avec les nouveaux fichiers restart et les réglages suivant : 
+dans callphys.def : traceur = true
+                    calltherm = true
+                    # thermal plume model options:
+                    divmpl = true
+                    r_aspect_thermals = 2.0
+                    tau_thermals.     = 0.0
+                    betalpha          = 0.9
+                    afact             = 0.7
+                    fact_epsilon      = 2.e-4
+                    alpha_max         = 0.7
+                    fomass_max        = 0.5
+                    pres_limit        = 2.e5
+
+                    water           = true
+                    watercond       = true
+                    waterain        = true
+                    evaporator_prec = true
+dans run_icosa.def : nqtot = 2 (par exemple, h2o_vap et h2o_ice)
+dans traceur.def : 2
+                   h2o_vap
+                   h2o_ice 
+   
+Enfin, ajouter la déclaration et l'écriture des variables relatives à l'utilisation du schéma des thermiques (h2o_vap, h2o_ice, w_plm) dans les fichiers XML de la physique.
+ 
