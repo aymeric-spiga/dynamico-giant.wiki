@@ -165,33 +165,35 @@ parce qu'on fait peu de sorties
 - FCM_V1.2 revision 12  
 - Physics revision 2228 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH) 
 
+but check Physics version 2142 and 2180
+
 ### Saturne (référence Spiga 2020, à vérifier)
 DYNAMICO --> Revision: 756
 PHYSICS --> Revision: 2005
 XIOS --> Revision: 1583
 
-### Saturne (simulation de référence sur 61 niveaux) 
+### Saturne (simulation de référence sur 61 niveaux, Bardet et al. Icarus 2021) 
 - XIOS revision 1583  
 - ICOSAGCM revision 765  
 - IOIPSL revision 310  
 - FCM_V1.2 revision 12  
 - Physics revision 2005 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH) 
 
-### Saturne (simulation avec la GWD paramétrisation sur 61 niveaux) 
+### Saturne (simulation avec la GWD paramétrisation sur 61 niveaux, chapitre 6 PhD Bardet) 
 - XIOS revision 1583  
 - ICOSAGCM revision 765  
 - IOIPSL revision 310  
 - FCM_V1.2 revision 12  
 - Physics revision 2213 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH)  
 
-### Saturne (simulation sur 96 niveaux) 
+### Saturne (simulation sur 96 niveaux, Bardet et al. Nature Astronomy 2022) 
 - XIOS revision 1583  
 - ICOSAGCM revision 765  
 - IOIPSL revision 431  
 - FCM_V1.2 revision 12  
 - Physics revision 2305 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH)
 
-### Saturne (simulation avec la GWD paramétrisation sur 96 niveaux) 
+### Saturne (simulation avec la GWD paramétrisation sur 96 niveaux, chapitre 6 PhD Bardet) 
 - XIOS revision 1583  
 - ICOSAGCM revision 765  
 - IOIPSL revision 431  
