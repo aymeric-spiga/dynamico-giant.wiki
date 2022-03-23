@@ -228,8 +228,8 @@ XIOS est écrit en C++, et pas en Fortran. Le fichier arch.fcm correspondant est
 ## Commencer une nouvelle simulation en utilisant le schéma des panaches thermiques
 1) Comme pour toutes nouvelles simulations, il faut commencer par un run 1D de plusieurs décennies permettant d'obtenir un profil de température (`temp_profile.txt`) et les coefficients ap et bp (`apbp.txt`) en équilibre radiatif-convectif pour la planète que l'on étudie. Ce run 1D s'effectue dans les dossiers jupiter1d, saturn1d, neptune1d et/ou uranus1d, avec ces options pour le callphys.def : 
   
-  `callrad = true`
-  `calladj = true`
+  callrad = true
+  calladj = true
 tous les autres mots clés à false (y compris `calltherm`). 
 
 2) Faire un "makestart" run : permet d'obtenir les fichiers restart à partir du profil de température initial. 
@@ -237,13 +237,13 @@ Il s'agit du run dont l'état initial est le profil de température créé par r
 Pour ce run, aucun traceur ne va être utilisé dans le modèle. Néanmoins, il faut renseigner au modèle le nombre de traceurs que nous souhaitons utiliser avec le schéma des panaches thermiques afin qu'il puisse créer la dimension nq et le champ q dans les fichiers `restart_icosa.nc` et `restartfi.nc`. 
 dans **callphys.def** : 
 
-                  `traceur = true`
+                  traceur = true
 dans **run_icosa.def** : `nqtot = 2` (par exemple, h2o_vap et h2o_ice)
 dans **traceur.def** : 
                    
-                   `2`
-                   `h2o_vap`
-                   `h2o_ice`
+                   2
+                   h2o_vap
+                   h2o_ice
 
 3) Ajout des quantités pour chaque traceur.
 Ici, nous ajoutons les profils pour chacun des traceurs dans les fichiers `restart_icosa.nc` et `restartfi.nc` "à la main" en utilisant le programme python `/processing_codes/tracer_settings.py` pour obtenir des fichiers restart avec la bonne abondance d'eau dans le cas présent. 
@@ -252,29 +252,29 @@ Ici, nous ajoutons les profils pour chacun des traceurs dans les fichiers `resta
 Il ne reste plus qu'à lancer la simulation 3D avec les nouveaux fichiers restart et les réglages suivant : 
 dans **callphys.def** :
 
-                    `traceur = true`
-                    `calltherm = true`
-                    `# thermal plume model options:`
-                    `divmpl = true`
-                    `r_aspect_thermals = 2.0`
-                    `tau_thermals.     = 0.0`
-                    `betalpha          = 0.9`
-                    `afact             = 0.7`
-                    `fact_epsilon      = 2.e-4`
-                    `alpha_max         = 0.7`
-                    `fomass_max        = 0.5`
-                    `pres_limit        = 2.e5`
-                    `water           = true`
-                    `watercond       = true`
-                    `waterain        = true`
-                    `evap_prec       = true`
+                    traceur = true
+                    calltherm = true
+                    # thermal plume model options:
+                    divmpl = true
+                    r_aspect_thermals = 2.0
+                    tau_thermals      = 0.0
+                    betalpha          = 0.9
+                    afact             = 0.7
+                    fact_epsilon      = 2.e-4
+                    alpha_max         = 0.7
+                    fomass_max        = 0.5
+                    pres_limit        = 2.e5
+                    water             = true
+                    watercond         = true
+                    waterain          = true
+                    evap_prec         = true
 
 dans **run_icosa.def** : `nqtot = 2`
 dans **traceur.def** :
 
-                   `2`
-                   `h2o_vap`
-                   `h2o_ice `
+                   2
+                   h2o_vap
+                   h2o_ice
    
 Enfin, ajouter la déclaration et l'écriture des variables relatives à l'utilisation du schéma des thermiques (`h2o_vap`, `h2o_ice`, `w_plm`) dans les fichiers XML de la physique.
  
