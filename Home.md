@@ -278,3 +278,9 @@ dans **traceur.def** :
    
 Enfin, ajouter la déclaration et l'écriture des variables relatives à l'utilisation du schéma des thermiques (`h2o_vap`, `h2o_ice`, `w_plm`) dans les fichiers XML de la physique.
  
+
+
+## Erreur en début de run, SEGMENTATION FAULT dans la routine `advect.f90` (ICOSAGCM/ppsrc/transport) au niveau de l'appel à `cross_product2`.
+
+La routine `cross_product2` effectue des produits vectoriels. Cette erreur vient du fait que le compilateur essaie de faire des optimisations de calculs et se prend "les pieds dans le tapis" et ne sait plus faire le calcul vectoriel. 
+Pour empêcher le compilateur de faire des optimisations trop poussées, il faut ajouter l'option `-fp-model strict` au niveau du mot-clé `%BASE_FFLAGS` dans tous les fichiers `.fcm` du modèle (LMDZ.COMMON / ICOSAGCM / ICOSA_LMDZ) 
