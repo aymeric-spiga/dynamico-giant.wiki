@@ -282,5 +282,5 @@ Enfin, ajouter la déclaration et l'écriture des variables relatives à l'utili
 
 ## Erreur en début de run, SEGMENTATION FAULT dans la routine `advect.f90` (ICOSAGCM/ppsrc/transport) au niveau de l'appel à `cross_product2`.
 
-La routine `cross_product2` effectue des produits vectoriels. Cette erreur vient du fait que le compilateur essaie de faire des optimisations de calculs et se prend "les pieds dans le tapis" et ne sait plus faire le calcul vectoriel. 
+La routine `cross_product2` effectue des produits vectoriels. Cette erreur vient du fait qu'en essayant de faire des optimisations de calcul, le compilateur se prend "les pieds dans le tapis" et ne sait plus faire le produit vectoriel. 
 Pour empêcher le compilateur de faire des optimisations trop poussées, il faut ajouter l'option `-fp-model strict` au niveau du mot-clé `%BASE_FFLAGS` dans tous les fichiers `.fcm` du modèle (LMDZ.COMMON / ICOSAGCM / ICOSA_LMDZ) 
