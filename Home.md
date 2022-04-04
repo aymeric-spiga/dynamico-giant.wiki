@@ -285,3 +285,19 @@ Enfin, ajouter la déclaration et l'écriture des variables relatives à l'utili
 
 La routine `cross_product2` effectue des produits vectoriels. Cette erreur vient du fait qu'en essayant de faire des optimisations de calcul, le compilateur se prend "les pieds dans le tapis" et ne sait plus faire le produit vectoriel. 
 Pour empêcher le compilateur de faire des optimisations trop poussées, il faut ajouter l'option `-fp-model strict` au niveau du mot-clé `%BASE_FFLAGS` dans tous les fichiers `.fcm` du modèle (LMDZ.COMMON / ICOSAGCM / ICOSA_LMDZ) 
+
+## Branche master version du 04/04/2022 dans le dossier Jupiter 
+La version actuelle des fichiers de réglage dans le dossier Jupiter sont réglés pour utiliser des traceurs. 
+Si vous souhaiter utiliser le modèle sans traceur, il vous faut modifier les fichiers suivants : 
+
+run_icosa.def
+
+            nqtot = 0
+
+traceur.def
+
+            0
+
+context_dynamico.xml
+
+            
