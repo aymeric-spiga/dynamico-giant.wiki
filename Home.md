@@ -298,6 +298,6 @@ traceur.def
 
             0
 
-context_dynamico.xml
+context_dynamico.xml (ligne 125)
 
-            
+             <field id="q_start" name="q"  grid_ref="grid_q_start" prec="8"/>   
