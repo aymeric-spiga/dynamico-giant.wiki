@@ -301,3 +301,15 @@ traceur.def
 context_dynamico.xml (ligne 125)
 
              <field id="q_start" name="q"  grid_ref="grid_q_start" prec="8"/>   
+
+
+## PROFILING with DYNAMICO-Giant: 
+`-pg`: Generate extra code to write profile information suitable for analysis program `gprof`. You must use this option when compiling the sources files you want data about and you must **also use it when linking**.
+1. For DYNAMICO-Giant: in the arch.fcm file of each part of the model (ICOSAGCM, ICOSA_LMDZ, LMDZ.COMMON and XIOS), you have to add the option `-pg` to `%PROD_FFLAGS` and `%BASE_LD`
+2. Compile as usual 
+3. Execute your code as usual
+4. Run `gprof` tool: 
+
+        gprof icosa_lmdz.exe goon.out > analysis.txt
+
+ 
