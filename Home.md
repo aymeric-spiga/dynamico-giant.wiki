@@ -168,9 +168,10 @@ parce qu'on fait peu de sorties
 but check Physics version 2142 and 2180
 
 ### Saturne (référence Spiga 2020, à vérifier)
-DYNAMICO --> Revision: 756
-PHYSICS --> Revision: 2005
-XIOS --> Revision: 1583
+- DYNAMICO --> Revision: 756
+- PHYSICS --> Revision: 2005
+- XIOS --> Revision: 1583
+- IOIPSL --> Revision: 310?
 
 ### Saturne (simulation de référence sur 61 niveaux, Bardet et al. Icarus 2021) 
 - XIOS revision 1583  
