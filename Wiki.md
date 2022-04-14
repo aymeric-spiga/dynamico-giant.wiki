@@ -100,14 +100,14 @@ Pour le remapping, il faut aller dans context_lmdz_physics.xml changer les param
 
 ## B) Time
 
-ndays is number of days to simulate.
-day_step is number of dynamical time step per day (default=0)
-Dynamics called every day_length(in s) / day_step       per day
-1 ts (physical timestep) = (day_length(in s)/day_step) x itau_physics
-Physics called (day_step / itau_physics)   per day
-Physics called day_length(in s) / ts       per day
-Radiative called every Physics x iradia    physical timestep
-Radiative called every iradia/Physics      days
+*ndays is number of days to simulate.
+*day_step is number of dynamical time step per day (default=0)
+*Dynamics called every day_length(in s) / day_step       per day
+*1 ts (physical timestep) = (day_length(in s)/day_step) x itau_physics
+*Physics called (day_step / itau_physics)   per day
+*Physics called day_length(in s) / ts       per day
+*Radiative called every Physics x iradia    physical timestep
+*Radiative called every iradia/Physics      days
 
 ## C) Sponge layer
 
