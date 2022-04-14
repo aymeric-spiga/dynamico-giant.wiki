@@ -78,3 +78,60 @@ Ant that's all, we can now change parameters of files or compile the code to do 
 # 3. General parameters
 ## A) Mesh grid & resolution
 
+On run_icosa.def:
+```
+nbp --> number of subdivision on a main triangle: integer (default=40)
+        nbp = sqrt((nbr_lat x nbr_lon)/10)
+        nbp                 20  40  80 160
+        T-edge length (km) 500 250 120  60
+        Example: nbp(128x96)=35 -> 40
+                 nbp(256x192)=70 -> 80
+                 nbp(360x720)=160 -> 160
+nsplit_i, nsplit_j --> sub splitting of main rhombus: integer
+                        Example: for nbp=80, nsplit_i=4,nsplit_j=6
+                        nbp/nsplit_{i,j} = 20 > 10 & 13 > 10 --> GOOD
+```
+
+### - Remapping
+
+Pour le remapping, il faut aller dans context_lmdz_physics.xml changer les paramètres ni_glo et nj_glo par exemple pour remapper sur du lat/lon à 360 pts en latitude et 720 pts en longitude (0.5°)
+
+## B) Time
+
+ndays is number of days to simulate.
+day_step is number of dynamical time step per day (default=0)
+Dynamics called every day_length(in s) / day_step       per day
+1 ts (physical timestep) = (day_length(in s)/day_step) x itau_physics
+Physics called (day_step / itau_physics)   per day
+Physics called day_length(in s) / ts       per day
+Radiative called every Physics x iradia    physical timestep
+Radiative called every iradia/Physics      days
+
+## C) Sponge layer
+
+```
+iflag_sponge=0 for no sponge (default)
+iflag_sponge=1 for sponge over 4 topmost layers
+iflag_sponge=2 for sponge from top to ~1% of top layer pressure
+mode_sponge=1 for u,v --> 0
+mode_sponge=2 for u,v --> zonal mean
+mode_sponge=3 for u,v,h --> zonal mean
+tau_sponge --> damping frequency at last layer
+           --> e-5 medium / e-4 strong yet reasonable / e-3 very strong
+```
+
+Spiga et al (2020): Shaw and Shepherd (2007) showed that the inclusion of sponge-layer parameterizations that do not conserve angular momentum (which is the case for Rayleigh drag), or allow for momentum to escape to space, implies a sensitivity of the dynamical results (especially zonal wind speed) to the choice for model top or drag characteristic timescale, because of spurious downward influence when momentum conservation is violated.
+
+## D) Dissipation
+
+Spiga et al (2020): A subgrid-scale dissipation term is included in our Saturn DYNAMICO GCM to prevent the accumulation of energy at scales close to the grid resolution, caused by the GCM not resolving the turbulent scales at which this energy is dissipated. This hyperviscosity term is written in our Saturn DYNAMICO model as an iterated Laplacian term on a given variable. The three variables denoted are vorticity, divergence, and potential temperature, chosen to set horizontal dissipation on respectively the rotational component of the flow (e.g. Rossby waves), the divergent component of the flow (e.g. gravity waves), and the diabatic perturbations (e.g. coming from the physical packages).
+
+```
+tau_graddiv --> dissipation timescale of smallest wvl: u,v (gradiv) : real (default=5000)
+tau_gradrot --> dissipation timescale of smallest wvl: u,v (nxgradrot) : real (default=5000)
+tau_divgrad --> dissipation timescale of smallest wvl: h (divgrad) : real (default=5000)
+nitergdiv --> number of iterations for gradiv operator : integer (default=1)
+nitergrot --> number of iterations for nxgradrot operator : integer (default=1)
+niterdivgrad --> number of iterations for divgrad operator : integer (default=1)
+```
+
