@@ -94,7 +94,8 @@ nsplit_i, nsplit_j --> sub splitting of main rhombus: integer
 
 ### - Remapping
 
-Pour le remapping, il faut aller dans context_lmdz_physics.xml changer les paramètres ni_glo et nj_glo par exemple pour remapper sur du lat/lon à 360 pts en latitude et 720 pts en longitude (0.5°)
+Pour le remapping, il faut aller dans context_lmdz_physics.xml changer les paramètres ni_glo et nj_glo par exemple pour remapper sur du lat/lon à 360 pts en latitude et 720 pts en longitude (0.5°).
+<domain id="dom_regular" ni_glo="720" nj_glo="360" type="rectilinear">
 
 ## B) Time
 
@@ -177,7 +178,7 @@ P. H. Lauritzen, J. T. Bacmeister, T. Dubos, S. Lebonnois, and M. A. Taylor. Hel
 
 ## G) Traceur
 
-### Branche master version du 04/04/2022 dans le dossier Jupiter (traceur)
+### - Branche master version du 04/04/2022 dans le dossier Jupiter (traceur)
 
 La version actuelle des fichiers de réglage dans le dossier Jupiter sont réglés pour utiliser des traceurs. 
 Si vous souhaiter utiliser le modèle sans traceur, il vous faut modifier les fichiers suivants : 
@@ -203,3 +204,163 @@ context_dynamico.xml (ligne 125)
 
 # 4. Physical parameterizations
 ## A) Cycle diurne
+
+`diurnal = .false.` 
+Car le temps radiatif est beaucoup plus long sur les planètes géantes.
+
+## B) Anneaux
+
+[Pour saturne uniquement] Il est possible d'ajouter l'ombre des anneaux dans le callphys.def: 
+
+`rings_shadow = .true.`
+
+## C) Collision-induced absorption data
+
+L'absorption induite par collision est importante dans le transfet radiatif sur les planètes géantes, notamment celle provenant de H2. Cependant, le rapport ortho-para du H2 est différent selon les planètes et modifier fortement le chauffage sur ces planètes.
+Pour le cas des géantes gazeuses, le rapport ortho-para est normal (rapport 3:1). Mais pour le cas des géantes glacées, le rapport ortho-para est à l'équilibre. Par défaut, le rapport ortho-para est normal (H2orthopara_mixture = normal). Pour les géantes glacées, il faut mettre H2orthopara_mixture = equilibrium .
+
+Si vous voulez modifier le fichier utilisé dans un cas de CIA, il faut aller dans le code (dynamico-giant/code/LMDZ.GENERIC/libf/phystd/interpolate****.F90) et changer le nom du fichier (assurez-vous que ce fichier soit dans votre répertoire DATAGENERIC/continuum_data).
+
+## D) K-correlated data
+
+Les fichiers k-corrélées doivent se situer dans votre répertoire DATAGENERIC/corrk_data
+
+## E) Cpp mode
+
+cpp_mugaz_mode=0 pour que la valeur de cpp et de mugaz proviennent de la dynamique.
+cpp_mugaz_mode=1 pour forcer la valeur de cpp et de mugaz dans le callphys.def (à utiliser dans le makestart uniquement)
+cpp_mugaz_mode=2 pour calculer automatiquement à partir de données de références à 300 K et du gases.def
+
+## F) Generic n-layer aerosols (replaces the former 2-layer and NH3 cloud)
+
+Ce mode permet de créer des couches d'aérosols/nuages ayant une opacité (aeronlay_tauref) à une longueur d'onde donnée (aeronlay_lamref), un rayon de particule fixe (aeronlay_size) situés à une pression fixe et en fonction des propriétés optiques des particules (optprop_aeronlay_vis et optprop_aeronlay_ir).
+Pour le cas de l'altitude, on peut choisir soit (aeronlay_choice = 1) une pression max (aeronlay_ptop) et une pression min (aeronlay_pbot), soit (aeronlay_choice = 2) une pression min (aeronlay_pbot) et une échelle de hauteur (aeronlay_sclhght).
+On peut également choisir la variance effective pour les rayons de particules.
+
+Le nombre de couche de nuage (nlayero) est égal au nombre de scatterers dans la compilation (option -s ). 
+
+Les fichiers de propriétés optiques doivent être dans votre DATAGENERIC.
+
+Un exemple:
+```
+aeronlay = .true.
+nlayaero = 3
+aeronlay_tauref       = 2.5 0.04 0.1
+aeronlay_lamref       = 0.8e-6 0.8e-6 0.16e-6
+aeronlay_choice       = 2 2 1
+aeronlay_pbot         = 1.5e5 1.6e5 20.
+aeronlay_ptop         = 1.1e5 1. 1.
+aeronlay_sclhght      = 0.1 2.0 1
+aeronlay_size         = 0.5e-6 0.05e-6 0.5e-6
+aeronlay_nueff        = 0.3 0.3 0.3
+optprop_aeronlay_vis  = optprop_aerosol2_vis.dat optprop_aerosol3_vis.dat optprop_carbon4_vis.dat
+optprop_aeronlay_ir   = optprop_aerosol2_ir.dat optprop_aerosol3_ir.dat optprop_carbon4_ir.dat
+```
+
+## G) Panaches thermiques
+
+1) Comme pour toutes nouvelles simulations, il faut commencer par un run 1D de plusieurs décennies permettant d'obtenir un profil de température (`temp_profile.txt`) et les coefficients ap et bp (`apbp.txt`) en équilibre radiatif-convectif pour la planète que l'on étudie. Ce run 1D s'effectue dans les dossiers jupiter1d, saturn1d, neptune1d et/ou uranus1d, avec ces options pour le callphys.def : 
+  
+  callrad = true
+  calladj = true
+tous les autres mots clés à false (y compris `calltherm`). 
+
+2) Faire un "makestart" run : permet d'obtenir les fichiers restart à partir du profil de température initial. 
+Il s'agit du run dont l'état initial est le profil de température créé par run 1D (`temp_profile.txt` est appliquer à chaque point de grille horizontale du modèle). L'état initial est ainsi une planète isotherme horizontalement mais qui varie verticalement. 
+Pour ce run, aucun traceur ne va être utilisé dans le modèle. Néanmoins, il faut renseigner au modèle le nombre de traceurs que nous souhaitons utiliser avec le schéma des panaches thermiques afin qu'il puisse créer la dimension nq et le champ q dans les fichiers `restart_icosa.nc` et `restartfi.nc`. 
+dans **callphys.def** : 
+
+                  traceur = true
+dans **run_icosa.def** : `nqtot = 2` (par exemple, h2o_vap et h2o_ice)
+dans **traceur.def** : 
+                   
+                   2
+                   h2o_vap
+                   h2o_ice
+
+3) Ajout des quantités pour chaque traceur.
+Ici, nous ajoutons les profils pour chacun des traceurs dans les fichiers `restart_icosa.nc` et `restartfi.nc` "à la main" en utilisant le programme python `/processing_codes/tracer_settings.py` pour obtenir des fichiers restart avec la bonne abondance d'eau dans le cas présent. 
+
+4) Commencer la simulation :
+Il ne reste plus qu'à lancer la simulation 3D avec les nouveaux fichiers restart et les réglages suivant : 
+dans **callphys.def** :
+
+                    traceur = true
+                    calltherm = true
+                    # thermal plume model options:
+                    divmpl = true
+                    r_aspect_thermals = 2.0
+                    tau_thermals      = 0.0
+                    betalpha          = 0.9
+                    afact             = 0.7
+                    fact_epsilon      = 2.e-4
+                    alpha_max         = 0.7
+                    fomass_max        = 0.5
+                    pres_limit        = 2.e5
+                    water             = true
+                    watercond         = true
+                    waterain          = true
+                    evap_prec         = true
+
+dans **run_icosa.def** : `nqtot = 2`
+dans **traceur.def** :
+
+                   2
+                   h2o_vap
+                   h2o_ice
+   
+Enfin, ajouter la déclaration et l'écriture des variables relatives à l'utilisation du schéma des thermiques (`h2o_vap`, `h2o_ice`, `w_plm`) dans les fichiers XML de la physique.
+ 
+## H) Rotation
+
+Dans [name_of_planet]_const.def, changer le taux de rotation.
+
+Cela n'a jamais été testé avec 0, mais cela pourrait créer des problèmes (ex: beta).
+*vérifier que omega dans saturn_const.def n'intervient pas dans la physique LMDZ.GENERIC/libf/phystd/*
+
+## I) Appel à la physique
+
+Il faut changer à *deux endroits* en réglant la même valeur:
+- dans run_icosa.def, changer itau_physics ;
+- dans run.def, changer iphysiq.
+Ces paramètres sont exprimés en pas de temps dynamique. 
+Pour appeler la physique à chaque pas de temps dynamique, régler ces paramètres à 1.
+
+# 5. Ecriture des fichiers
+## A) Nombre d'écriture dans chaque Xhistins.nc
+
+Prenons l'exemple de l'écriture d'un fichier sur une simu Uranus pour 1000j 
+
+Nombre d'écriture = day_step*ndays/(itau_physics*output_freq)
+
+ndays = 1000
+day_step = 200
+itau_physics = 50
+output_freq = 200
+
+On a 20 sorties tous les 1000 jours.
+
+Globalement, il est conseillé d'avoir 800 à 1000 sorties minimum par année planétaire (voir beaucoup plus en fonction de votre étude).
+
+## B) Ajouter une variable
+
+Pour ajouter une variable dans le fichier de sortie Xhistins.nc, il faut l'ajouter dans le field_group correspondant et s'assurer que cette variable est présente en tant que variable de sortie dans dynamico-giant/code/LMDZ.GENERIC/libf/phystd/physiq_mod.F90. Si ce n'est pas le cas, il faut faire un call writediagfi de la variable puis l'ajouter dans un call send_xios_field. 
+
+## C) Forcer XIOS à écrire tous les ....
+
+Il faut utiliser l'attribut (ici par ex pour forcer l'écriture tous les ts (==time step) ; d'autres délais doivent être possible):
+```sync_freq="1ts"```
+dans le ```<file id=... .... >``` concerné. 
+
+## D) XIOS server ou client
+
+1) XIOS client `use_server=False`
+Broadwell 24 processeurs sur 28
+
+2) XIOS server `use_server=true`
+Broadwell 24 processurs sur 28 + 4 processeurs pour XIOS
+
+Le cas 1 est 3 min plus lent que le cas 2 -- sur 2h20...(!) parce qu'on fait peu de sorties.
+
+# 6. Running the model
+## A) Compilation
