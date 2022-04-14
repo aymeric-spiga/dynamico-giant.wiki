@@ -95,7 +95,8 @@ nsplit_i, nsplit_j --> sub splitting of main rhombus: integer
 ### - Remapping
 
 Pour le remapping, il faut aller dans context_lmdz_physics.xml changer les paramètres ni_glo et nj_glo par exemple pour remapper sur du lat/lon à 360 pts en latitude et 720 pts en longitude (0.5°).
-<domain id="dom_regular" ni_glo="720" nj_glo="360" type="rectilinear">
+
+`<domain id="dom_regular" ni_glo="720" nj_glo="360" type="rectilinear">`
 
 ## B) Time
 
