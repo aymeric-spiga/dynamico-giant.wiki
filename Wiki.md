@@ -219,7 +219,7 @@ Car le temps radiatif est beaucoup plus long sur les planètes géantes.
 L'absorption induite par collision est importante dans le transfet radiatif sur les planètes géantes, notamment celle provenant de H2. Cependant, le rapport ortho-para du H2 est différent selon les planètes et modifier fortement le chauffage sur ces planètes.
 Pour le cas des géantes gazeuses, le rapport ortho-para est normal (rapport 3:1). Mais pour le cas des géantes glacées, le rapport ortho-para est à l'équilibre. Par défaut, le rapport ortho-para est normal (H2orthopara_mixture = normal). Pour les géantes glacées, il faut mettre H2orthopara_mixture = equilibrium .
 
-Si vous voulez modifier le fichier utilisé dans un cas de CIA, il faut aller dans le code (dynamico-giant/code/LMDZ.GENERIC/libf/phystd/interpolate****.F90) et changer le nom du fichier (assurez-vous que ce fichier soit dans votre répertoire DATAGENERIC/continuum_data).
+Si vous voulez modifier le fichier utilisé dans un cas de CIA, il faut aller dans le code (dynamico-giant/code/LMDZ.GENERIC/libf/phystd/interpolate????.F90) et changer le nom du fichier (assurez-vous que ce fichier soit dans votre répertoire DATAGENERIC/continuum_data).
 
 ## D) K-correlated data
 
@@ -331,7 +331,7 @@ Pour appeler la physique à chaque pas de temps dynamique, régler ces paramètr
 
 Prenons l'exemple de l'écriture d'un fichier sur une simu Uranus pour 1000j 
 
-Nombre d'écriture = day_step*ndays/(itau_physics*output_freq)
+Nombre d'écriture = day_step X ndays/(itau_physics X output_freq)
 
 ndays = 1000
 day_step = 200
@@ -481,7 +481,7 @@ Ehouarn
 
 Il faut au total que le nombre de procs soit égal à 10 x nsplit_i x nsplit_j qu'il faut répartir entre les noeuds.
 
-Pour les noeuds, il faut tenir compte qu'un noeud sur Occigen, c'est 24 (ou 28) procs. Disons 24. Quand on demande N procs, le système te donne M noeuds, soit M*24 procs (les noeuds ne sont pas partagés avec d'autres applications). Et bien sûr on te facturera ces M noeuds, même si tu n'utilises pas tous les procs. Donc il faut s'efforcer de tomber juste et demander un multiple de 24 procs. Même raisonement si tu demandes à utiliser des noeuds de 28 procs.
+Pour les noeuds, il faut tenir compte qu'un noeud sur Occigen, c'est 24 (ou 28) procs. Disons 24. Quand on demande N procs, le système te donne M noeuds, soit M X 24 procs (les noeuds ne sont pas partagés avec d'autres applications). Et bien sûr on te facturera ces M noeuds, même si tu n'utilises pas tous les procs. Donc il faut s'efforcer de tomber juste et demander un multiple de 24 procs. Même raisonement si tu demandes à utiliser des noeuds de 28 procs.
 
 Par exemple, nsplit_i = 4 et nsplit_j = 6. 4 x 6 est égal à 24.
 On utilisera donc 10 noeuds pour avoir 240 nprocs.
@@ -572,4 +572,45 @@ nopole = True
 * Il faut que apbp.txt soit présent !
 * le résultat se trouve dans le fichier indiqué dans outfile
 
+## F) Debug
 
+### - Pour debugger
+
+régler `info_level` à `100` dans le fichier `iodef.xml`
+
+### - Erreur en début de run, SEGMENTATION FAULT dans la routine `advect.f90` (ICOSAGCM/ppsrc/transport) au niveau de l'appel à `cross_product2`
+
+La routine `cross_product2` effectue des produits vectoriels. Cette erreur vient du fait qu'en essayant de faire des optimisations de calcul, le compilateur se prend "les pieds dans le tapis" et ne sait plus faire le produit vectoriel. 
+Pour empêcher le compilateur de faire des optimisations trop poussées, il faut ajouter l'option `-fp-model strict` au niveau du mot-clé `%BASE_FFLAGS` dans tous les fichiers `.fcm` du modèle (LMDZ.COMMON / ICOSAGCM / ICOSA_LMDZ).
+
+## G) Pas de radiatif et perturbations
+
+* faire descendre le modèle
+* modifier le code pour perturbations vitesse et pas température
+* compiler (voir README.md)
+* changer dans callphys.def (dans saturn/makestart)
+```
+surfalbedo = 1.0
+surfemis = 0.0
+```
+* changer dans callphys.def (dans saturn **et** saturn/makestart)
+```
+corrk      = .false.
+enertest  = .true.
+randompert = 1
+```
+* voir si on garde le flux interne ou non (```intheat```)
+* refaire les états initiaux (dans makestart)
+* faire un run court pour voir sur les spectres l'injection d'Ek
+
+## H) PROFILING with DYNAMICO-Giant
+
+`-pg`: Generate extra code to write profile information suitable for analysis program `gprof`. You must use this option when compiling the sources files you want data about and you must **also use it when linking**.
+1. For DYNAMICO-Giant: in the arch.fcm file of each part of the model (ICOSAGCM, ICOSA_LMDZ, LMDZ.COMMON and XIOS), you have to add the option `-pg` to `%PROD_FFLAGS` and `%BASE_LD`
+2. Compile as usual 
+3. Execute your code as usual
+4. Run `gprof` tool: 
+
+        gprof icosa_lmdz.exe goon.out > analysis.txt
+
+ 
