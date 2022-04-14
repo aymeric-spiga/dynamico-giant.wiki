@@ -364,3 +364,212 @@ Le cas 1 est 3 min plus lent que le cas 2 -- sur 2h20...(!) parce qu'on fait peu
 
 # 6. Running the model
 ## A) Compilation
+
+Pour compiler le modèle, il suffit d'aller dans le dossier avec vos fichiers .def et .xml et d'utiliser le script compile_occigen.sh si on est sur occigen ou compile_ciclad.sh si on est sur ciclad
+
+`./compile_occigen.sh`
+
+Les options qui peuvent être modifiées/ajoutées sont
+-s : le nombre de scatterers
+-parallel: mpi ou mpi_omp
+-arch: le nom du ficher d'architecture
+-arch_path: le chemin vers ce fichier
+-job: 8 (conseillé)
+-full: compile le code entièrement
+-debug: pour trouver un éventuel bug. A ENLEVER obligatoirement s'il n'y a plus de bug car multiplie par 5 votre temp de calcul.
+
+En 1D, d'autres options sont nécessaires:
+-t: nombre de traceurs
+-d: nombre de niveaux verticaux
+-parallel: none (en 1D uniquement)
+
+### - Versions fonctionnelles de dynamico-giant
+
+**Jupiter**
+- XIOS revision 1583  
+- ICOSAGCM revision 756  
+- IOIPSL revision 339  
+- FCM_V1.2 revision 12  
+- Physics revision 2228 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH) 
+
+but check Physics version 2142 and 2180
+
+**Saturne (référence Spiga 2020, à vérifier)**
+- DYNAMICO --> Revision: 756
+- PHYSICS --> Revision: 2005
+- XIOS --> Revision: 1583
+- IOIPSL --> Revision: 310?
+
+**Saturne (simulation de référence sur 61 niveaux, Bardet et al. Icarus 2021)**
+- XIOS revision 1583  
+- ICOSAGCM revision 765  
+- IOIPSL revision 310  
+- FCM_V1.2 revision 12  
+- Physics revision 2005 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH) 
+
+**Saturne (simulation avec la GWD paramétrisation sur 61 niveaux, chapitre 6 PhD Bardet)**
+- XIOS revision 1583  
+- ICOSAGCM revision 765  
+- IOIPSL revision 310  
+- FCM_V1.2 revision 12  
+- Physics revision 2213 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH)  
+
+**Saturne (simulation sur 96 niveaux, Bardet et al. Nature Astronomy 2022)**
+- XIOS revision 1583  
+- ICOSAGCM revision 765  
+- IOIPSL revision 431  
+- FCM_V1.2 revision 12  
+- Physics revision 2305 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH)
+
+**Saturne (simulation avec la GWD paramétrisation sur 96 niveaux, chapitre 6 PhD Bardet)**
+- XIOS revision 1583  
+- ICOSAGCM revision 765  
+- IOIPSL revision 431  
+- FCM_V1.2 revision 12  
+- Physics revision 2403 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH)  
+
+**Uranus & Neptune (old version)** 
+- XIOS revision 1944 
+- ICOSAGCM revision 765
+- IOIPSL revision 431
+- FCM_V1.2 revision 12  
+- Physics revision 2413 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH) 
+
+**Uranus & Neptune (new version)** 
+- XIOS revision 2203
+- ICOSAGCM revision (20/08/2021)
+- IOIPSL revision 450
+- FCM_V1.2 revision 12  
+- Physics revision 2555 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH) 
+
+**Jupiter, Saturne, Uranus & Neptune (New DYNAMICO-GIANT)**
+- XIOS revision 2319
+- ICOSAGCM revision (90f7138a60ebd3644fbbc42bc9dfa22923386385)
+- IOIPSL revision 453
+- FCM_V1.2 revision 12  
+- Physics revision 2655 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH) 
+
+## B) Run 1D
+
+Pour une simulation 1D, 1 seul CPU suffit.
+
+To run:
+
+`sbatch job_mpi`
+
+To see evolution of your job:
+
+`squeue -u username`
+
+Une fois que votre simulation est fini, lancer le script python printapbp.py qui vous permettra d'obtenir les fichiers apbp.txt et temp_profile.txt nécessaires pour les simulations en 3D.
+
+## C) Run 3D
+
+Pour lancer une première simulation, il faut tout d'abord le faire une seule fois dans le dossier makestart de l'un des dossiers jupiter, saturne, uranus ou neptune. Ce dernier permettra de créer les premiers fichiers restart_icosa.nc et restartfi.nc. Ensuite, il suffit revenir dans le dossier parent (jupiter, saturne, uranus, neptune) et de lancer ces  simulations.
+
+### - MPI
+
+Avant de lancer une simulation, il est nécessaire de déterminer
+- le nombre de procs
+- le nombre de noeuds
+
+Il faut avant tout savoir qu'il y a 10 x nsplit_i x nsplit_j domaines.
+Ces domaines sont divisés en plusieurs cellules. Il y a (nbp)²/(nsplit_i x nsplit_j) cellules par domaine. Ce nombre est égal au nombre de MPI process.
+
+Il est important de ne pas faire des tuiles "trop petites" et donc de garder nsplit_i et nsplit_j tels que nbp/nsplit_{i,j} >=10-15 (plutôt 15). Car il y a des calculs "redondants" faits sur les bords du domaine. Admettons que ton domaine soit 10 x 10 (100 cellules par domaine). Le nombre de cellules au bord du domaine est égal à 2 x nsplit_i + 2 x nsplit_j - 4. Dans ce cas, le nombre de cellules au bord est de 36. Cela signifie que le bord du domaine correspond à 36% du domaine (36 points sur 100). Si le domaine est 15 x 15, alors le bord du domaine n'est plus que de 24.8 %. On aimerait avoir des domaines les plus grands possibles mais il faut aussi voir que chaque cellule correspond à une colonne à résoudre... Et c'est là ou il faut expérimenter un peu pour trouver l'optimum entre le nombre total de proc à employer et le gain effectif (temps total "facturé" au vu du nombre de procs monopolisés pour une simu donnée).
+Ehouarn
+
+Il faut au total que le nombre de procs soit égal à 10 x nsplit_i x nsplit_j qu'il faut répartir entre les noeuds.
+
+Pour les noeuds, il faut tenir compte qu'un noeud sur Occigen, c'est 24 (ou 28) procs. Disons 24. Quand on demande N procs, le système te donne M noeuds, soit M*24 procs (les noeuds ne sont pas partagés avec d'autres applications). Et bien sûr on te facturera ces M noeuds, même si tu n'utilises pas tous les procs. Donc il faut s'efforcer de tomber juste et demander un multiple de 24 procs. Même raisonement si tu demandes à utiliser des noeuds de 28 procs.
+
+Par exemple, nsplit_i = 4 et nsplit_j = 6. 4 x 6 est égal à 24.
+On utilisera donc 10 noeuds pour avoir 240 nprocs.
+
+Prenons un autre exemple. nsplit_i = 5 et nsplit_j = 6. 5x6 = 30
+Or il y a 24 procs par noeuds. Il faudra utiliser 13 noeuds. Et ce ne sont pas 300 procs qui seront facturés au total mais 312.
+
+Mais comme vu plus haut, en fonction de la configuration de tes domaines, il est possible que le 2nd exemple coûte moins cher en heure CPU que le 1er exemple car il sera plus rapide.
+
+### - OpenMP / MPI
+
+Dans le cas mixte OpenMP/MPI, il est nécessaire de renseigner le nombre de tâche OpenMP et de MPI threads. Dans le script pour le job, on a :
+
+cpus-per-task et OMP_NUM_THREADS correspondent au nombre de tâche OpenMP
+ntask-per-node correspond au nombre de tâche par noeud
+
+Pour déterminer la configuration à utiliser en OpenMP/MPI, il faut respecter ces règles:
+- ntask-per-node x nodes correspond au nombre total de MPI threads qu'il devrait y avoir (c'est-à-dire dans le cas MPI seul).
+- cpus-per-task x ntask-per-node doit être égale ou inférieur au nombre de procs par noeuds (24 ou 28- sur Occigen)
+- cpus-per-task doit être ~égal ou inférieur au nombre de niveaux verticaux / 10
+- OMP_NUM_THREADS doit être égal au cpus-per-task
+- omp_level_size (dans le fichier run_icosa.def) doit être ~égal au nombre de cpus-per-task. (dans le cas MPI seul, il faut le laisser égal à 1)
+
+Au total, nprocs est égale à cpus-per-task x ntask-per-node x nodes
+
+En reprenant le premier exemple MPI (on suppose qu'on a 40 niveaux verticaux), on aura
+cpus-per-task = 4
+ntask-per-norde = 6
+On a bien cpus-per-task x ntask-per-norde <= 24.
+Le nombre de noeuds doit être égal à 40 car 6x40 = 240 nprocs MPI
+Le nombre de procs qu'on utilisera au total sera de 960.
+
+### - Comment déterminer le nombre d'heure CPU (consommation en heure)?
+
+Heures CPU = durée_de_la_simu X nombre de procs total facturé
+
+Si on veut connaître le nombre d'heure CPU qu'on consommera à partir d'un test, voici le calcul
+
+Heures CPU = durée_de_la_simu_test X nombre de procs total facturé X nombre de jour qu'on veut simulé  / (nombre de jour simulées pendant la simu test) 
+
+## D) Optimisation
+
+Pour savoir quelle est la meilleure configuration en MPI seul, en OpenMP/MPI et entre les 2, des tests ont été effectués. Ces tests ont été réalisés sur Uranus à nbp80 sur les noeuds Broadwell (28 procs par noeud). 1000 jours uraniens ont été simulés à chaque fois.
+
+**MPI:**
+[image1.jpg]
+
+**OpenMP/MPI:**
+[image2.jpg]
+
+La comparaison du MPI seul et du mixte OpenMP/MPI permet de tirer la conclusion que le mixte OpenMP/MPI est beaucoup plus rapide (facteur 2.5 à 3) mais consomme plus (facteur 1.1 à 1.7).
+
+[image3.jpg]
+
+## E) Visualizing the output files
+
+### - Comment comparer deux fichiers? file1.nc file2.nc
+
+ncdiff file1.nc file2.nc output.nc
+
+### - Comment coller plusieurs fichiers file1.nc file2.nc file3.nc
+
+ncrcat file1.nc file2.nc file3.nc output.nc
+avec juste la vitesse u et v
+ncrcat -v u -v v file1.nc file2.nc file3.nc output.nc
+avec tous les fichiers fileXXX.nc disponibles
+ncrcat file*.nc output.nc
+
+### - Comment tracer les champs et divers diagnostics en moyenne zonale?
+
+* mettre à jour planetoplot et planets
+* utiliser precast.py dans planetoplot/examples/ppclass_additional/dynanalysis 
+* changer les options au début (il y a des exemples), exemple pour Saturne 
+```python
+fileAP="Xhistins_42.nc"
+p_upper,p_lower,nlev = 4.0e2,2.5e5,40
+targetp1d = np.logspace(np.log10(p_lower),np.log10(p_upper),nlev)
+myp = planets.Saturn
+day_per_year = 24430.
+short = False
+includels = False
+charx = "0,360"
+ispressure = False
+vartemp = "temperature"
+outfile = "precast.nc"
+nopole = True
+```
+* Il faut que apbp.txt soit présent !
+* le résultat se trouve dans le fichier indiqué dans outfile
+
+
