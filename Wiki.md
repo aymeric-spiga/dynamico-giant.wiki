@@ -534,14 +534,14 @@ Heures CPU = durée_de_la_simu_test X nombre de procs total facturé X nombre de
 Pour savoir quelle est la meilleure configuration en MPI seul, en OpenMP/MPI et entre les 2, des tests ont été effectués. Ces tests ont été réalisés sur Uranus à nbp80 sur les noeuds Broadwell (28 procs par noeud). 1000 jours uraniens ont été simulés à chaque fois.
 
 **MPI:**
-[image1.jpg]
+![](https://web.lmd.jussieu.fr/~gmilcareck/mpi_uranus_occigen_broadwell.png)
 
 **OpenMP/MPI:**
-[image2.jpg]
+![](https://web.lmd.jussieu.fr/~gmilcareck/ompmpi_uranus_occigen_broadwell.png)
 
 La comparaison du MPI seul et du mixte OpenMP/MPI permet de tirer la conclusion que le mixte OpenMP/MPI est beaucoup plus rapide (facteur 2.5 à 3) mais consomme plus (facteur 1.1 à 1.7).
 
-[image3.jpg]
+![](https://web.lmd.jussieu.fr/~gmilcareck/comparaison_uranus_occigen_broadwell.png)
 
 ## E) Visualizing the output files
 
