@@ -101,7 +101,7 @@ Pour le remapping, il faut aller dans context_lmdz_physics.xml changer les param
 ## B) Time
 
 * ndays is number of days to simulate.
-* day_step is number of dynamical time step per day (default=0)
+* day_step is number of dynamical time step per day
 * Dynamics called every day_length(in s) / day_step       per day
 * 1 ts (physical timestep) = (day_length(in s)/day_step) x itau_physics
 * Physics called (day_step / itau_physics)   per day
@@ -124,6 +124,8 @@ tau_sponge --> damping frequency at last layer
 
 Spiga et al (2020): Shaw and Shepherd (2007) showed that the inclusion of sponge-layer parameterizations that do not conserve angular momentum (which is the case for Rayleigh drag), or allow for momentum to escape to space, implies a sensitivity of the dynamical results (especially zonal wind speed) to the choice for model top or drag characteristic timescale, because of spurious downward influence when momentum conservation is violated.
 
+Il ne faut donc pas ajouter de sponge layer pour les planètes géantes (iflag_sponge = 0)
+
 ## D) Dissipation
 
 Spiga et al (2020): A subgrid-scale dissipation term is included in our Saturn DYNAMICO GCM to prevent the accumulation of energy at scales close to the grid resolution, caused by the GCM not resolving the turbulent scales at which this energy is dissipated. This hyperviscosity term is written in our Saturn DYNAMICO model as an iterated Laplacian term on a given variable. The three variables denoted are vorticity, divergence, and potential temperature, chosen to set horizontal dissipation on respectively the rotational component of the flow (e.g. Rossby waves), the divergent component of the flow (e.g. gravity waves), and the diabatic perturbations (e.g. coming from the physical packages).
@@ -141,7 +143,9 @@ tau_graddiv,tau_gradrot,tau_divgrad correspondent au temps de dissipation (plus 
 nitergdiv,nitergrot,niterdivgrad correspondent à l'ordre du laplacien (plus c'est grand, plus on dissipe sélectivement les petites échelles).
 
 Attention, Trop dissiper -> instabilité numérique
+
 Pas assez dissiper -> instabilité dynamique trop forte
+
 L'ordre du laplacien dans les fichiers .def est suffisant. S'il faut changer la dissipation, il vaut mieux changer les temps de dissipation que l'ordre du laplacien (risque d'instabilité numérique).
 
 ### - Facteurs de dissipation 
@@ -181,7 +185,7 @@ P. H. Lauritzen, J. T. Bacmeister, T. Dubos, S. Lebonnois, and M. A. Taylor. Hel
 
 ### - Branche master version du 04/04/2022 dans le dossier Jupiter (traceur)
 
-La version actuelle des fichiers de réglage dans le dossier Jupiter sont réglés pour utiliser des traceurs. 
+La version actuelle des fichiers de réglage dans le dossier Jupiter est réglée pour utiliser des traceurs. 
 Si vous souhaiter utiliser le modèle sans traceur, il vous faut modifier les fichiers suivants : 
 
 run_icosa.def
@@ -201,7 +205,7 @@ context_dynamico.xml (ligne 125)
 * refaire tourner le 1D
     - changer la pression ``psurf`` dans rcm1d.def
     - changer ``ichoice=1`` et changer ``tref`` (ex: 10b: 330K)
-* refaire tourner le 3D (avec makestart) en changeant ``preff`` dans ``saturn_const.def``
+* refaire tourner le 3D (avec makestart) en changeant ``preff`` dans ``[nom_de_la_planète]_const.def``
 
 # 4. Physical parameterizations
 ## A) Cycle diurne
@@ -217,20 +221,22 @@ Car le temps radiatif est beaucoup plus long sur les planètes géantes.
 
 ## C) Collision-induced absorption data
 
-L'absorption induite par collision est importante dans le transfet radiatif sur les planètes géantes, notamment celle provenant de H2. Cependant, le rapport ortho-para du H2 est différent selon les planètes et modifier fortement le chauffage sur ces planètes.
+L'absorption induite par collision est importante dans le transfet radiatif sur les planètes géantes, notamment celle provenant de H2. Cependant, le rapport ortho-para du H2 est différent selon les planètes et peut modifier fortement le chauffage sur ces planètes.
 Pour le cas des géantes gazeuses, le rapport ortho-para est normal (rapport 3:1). Mais pour le cas des géantes glacées, le rapport ortho-para est à l'équilibre. Par défaut, le rapport ortho-para est normal (H2orthopara_mixture = normal). Pour les géantes glacées, il faut mettre H2orthopara_mixture = equilibrium .
 
 Si vous voulez modifier le fichier utilisé dans un cas de CIA, il faut aller dans le code (dynamico-giant/code/LMDZ.GENERIC/libf/phystd/interpolate????.F90) et changer le nom du fichier (assurez-vous que ce fichier soit dans votre répertoire DATAGENERIC/continuum_data).
 
+Dans la version actuelle, il n'existe pas d'option qui permet de ne pas utiliser certaines contributions de CIA. Par exemple, si votre atmosphère est composé de H2, He et CH4 et que vous ne voulez pas des contributions venant du CH4, il vous faut commenter dans le modèle ces contributions.
+
 ## D) K-correlated data
 
-Les fichiers k-corrélées doivent se situer dans votre répertoire DATAGENERIC/corrk_data
+Les fichiers k-corrélées doivent se situer dans votre répertoire DATAGENERIC/corrk_data .
 
 ## E) Cpp mode
 
 cpp_mugaz_mode=0 pour que la valeur de cpp et de mugaz proviennent de la dynamique.
 cpp_mugaz_mode=1 pour forcer la valeur de cpp et de mugaz dans le callphys.def (à utiliser dans le makestart uniquement)
-cpp_mugaz_mode=2 pour calculer automatiquement à partir de données de références à 300 K et du gases.def
+cpp_mugaz_mode=2 pour calculer automatiquement à partir de données de références à 300 K et du gases.def (à éviter)
 
 ## F) Generic n-layer aerosols (replaces the former 2-layer and NH3 cloud)
 
@@ -242,7 +248,7 @@ Le nombre de couche de nuage (nlayero) est égal au nombre de scatterers dans la
 
 Les fichiers de propriétés optiques doivent être dans votre DATAGENERIC.
 
-Un exemple:
+Un exemple pour 3 couches:
 ```
 aeronlay = .true.
 nlayaero = 3
@@ -443,7 +449,7 @@ but check Physics version 2142 and 2180
 - FCM_V1.2 revision 12  
 - Physics revision 2555 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH) 
 
-**Jupiter, Saturne, Uranus & Neptune (New DYNAMICO-GIANT)**
+**Jupiter, Saturne, Uranus & Neptune [CURRENT VERSION]**
 - XIOS revision 2319
 - ICOSAGCM revision (90f7138a60ebd3644fbbc42bc9dfa22923386385)
 - IOIPSL revision 453
@@ -466,7 +472,7 @@ Une fois que votre simulation est fini, lancer le script python printapbp.py qui
 
 ## C) Run 3D
 
-Pour lancer une première simulation, il faut tout d'abord le faire une seule fois dans le dossier makestart de l'un des dossiers jupiter, saturne, uranus ou neptune. Ce dernier permettra de créer les premiers fichiers restart_icosa.nc et restartfi.nc. Ensuite, il suffit revenir dans le dossier parent (jupiter, saturne, uranus, neptune) et de lancer ces  simulations.
+Pour lancer une première simulation, il faut tout d'abord le faire une seule fois dans le dossier makestart de l'un des dossiers jupiter, saturne, uranus ou neptune. Ce dernier permettra de créer les premiers fichiers restart_icosa.nc et restartfi.nc. Ensuite, il suffit revenir dans le dossier parent (jupiter, saturne, uranus, neptune) et de lancer ses simulations.
 
 ### - MPI
 
@@ -502,11 +508,11 @@ ntask-per-node correspond au nombre de tâche par noeud
 Pour déterminer la configuration à utiliser en OpenMP/MPI, il faut respecter ces règles:
 - ntask-per-node x nodes correspond au nombre total de MPI threads qu'il devrait y avoir (c'est-à-dire dans le cas MPI seul).
 - cpus-per-task x ntask-per-node doit être égale ou inférieur au nombre de procs par noeuds (24 ou 28- sur Occigen)
-- cpus-per-task doit être ~égal ou inférieur au nombre de niveaux verticaux / 10
+- cpus-per-task devrait être ~égal au nombre de niveaux verticaux / 10
 - OMP_NUM_THREADS doit être égal au cpus-per-task
-- omp_level_size (dans le fichier run_icosa.def) doit être ~égal au nombre de cpus-per-task. (dans le cas MPI seul, il faut le laisser égal à 1)
+- omp_level_size (dans le fichier run_icosa.def) devrait être ~égal au nombre de cpus-per-task. (dans le cas MPI seul, il faut le laisser égal à 1)
 
-Au total, nprocs est égale à cpus-per-task x ntask-per-node x nodes
+Au total, le nombre total de nprocs est égal à cpus-per-task x ntask-per-node x nodes
 
 En reprenant le premier exemple MPI (on suppose qu'on a 40 niveaux verticaux), on aura
 cpus-per-task = 4
@@ -546,9 +552,11 @@ ncdiff file1.nc file2.nc output.nc
 ### - Comment coller plusieurs fichiers file1.nc file2.nc file3.nc
 
 ncrcat file1.nc file2.nc file3.nc output.nc
-avec juste la vitesse u et v
+
+Avec juste la vitesse u et v:
 ncrcat -v u -v v file1.nc file2.nc file3.nc output.nc
-avec tous les fichiers fileXXX.nc disponibles
+
+Avec tous les fichiers fileXXX.nc disponibles
 ncrcat file*.nc output.nc
 
 ### - Comment tracer les champs et divers diagnostics en moyenne zonale?
@@ -571,13 +579,13 @@ outfile = "precast.nc"
 nopole = True
 ```
 * Il faut que apbp.txt soit présent !
-* le résultat se trouve dans le fichier indiqué dans outfile
+* Le résultat se trouve dans le fichier indiqué dans outfile.
 
 ## F) Debug
 
 ### - Pour debugger
 
-régler `info_level` à `100` dans le fichier `iodef.xml`
+Réglez `info_level` à `100` dans le fichier `iodef.xml` .
 
 ### - Erreur en début de run, SEGMENTATION FAULT dans la routine `advect.f90` (ICOSAGCM/ppsrc/transport) au niveau de l'appel à `cross_product2`
 
