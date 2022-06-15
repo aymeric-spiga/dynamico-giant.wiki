@@ -71,6 +71,8 @@ cd dynamico-giant
 ./install.sh
 ```
 
+A login and a password are necessary to install IOIPSL (only for the first time, after that we can save them). Please contact TGCC computing center to get the login/password.
+
 After that, please add "$PWD"/FCM_V1.2/bin/ to PATH environment variable.
 
 Ant that's all, we can now change parameters of files or compile the code to do a test (part 6) or eat a beautiful tartiflette (can be also do during compilation).
