@@ -345,10 +345,10 @@ Prenons l'exemple de l'écriture d'un fichier sur une simu Uranus pour 1000j
 
 Nombre d'écriture = day_step X ndays/(itau_physics X output_freq)
 
-ndays = 1000
-day_step = 200
-itau_physics = 50
-output_freq = 200
+- ndays = 1000
+- day_step = 200
+- itau_physics = 50
+- output_freq = 200
 
 On a 20 sorties tous les 1000 jours.
 
@@ -382,18 +382,18 @@ Pour compiler le modèle, il suffit d'aller dans le dossier avec vos fichiers .d
 `./compile_occigen.sh`
 
 Les options qui peuvent être modifiées/ajoutées sont
--s : le nombre de scatterers
--parallel: mpi ou mpi_omp
--arch: le nom du ficher d'architecture
--arch_path: le chemin vers ce fichier
--job: 8 (conseillé)
--full: compile le code entièrement
--debug: pour trouver un éventuel bug. A ENLEVER obligatoirement s'il n'y a plus de bug car multiplie par 5 votre temp de calcul.
+- -s : le nombre de scatterers
+- -parallel: mpi ou mpi_omp
+- -arch: le nom du ficher d'architecture
+- -arch_path: le chemin vers ce fichier
+- -job: 8 (conseillé)
+- -full: compile le code entièrement
+- -debug: pour trouver un éventuel bug. A ENLEVER obligatoirement s'il n'y a plus de bug car multiplie par 5 votre temp de calcul.
 
 En 1D, d'autres options sont nécessaires:
--t: nombre de traceurs
--d: nombre de niveaux verticaux
--parallel: none (en 1D uniquement)
+- -t: nombre de traceurs
+- -d: nombre de niveaux verticaux
+- -parallel: none (en 1D uniquement)
 
 ### - Versions fonctionnelles de dynamico-giant
 
@@ -520,8 +520,8 @@ Pour déterminer la configuration à utiliser en OpenMP/MPI, il faut respecter c
 Au total, le nombre total de nprocs est égal à cpus-per-task x ntask-per-node x nodes
 
 En reprenant le premier exemple MPI (on suppose qu'on a 40 niveaux verticaux), on aura
-cpus-per-task = 4
-ntask-per-norde = 6
+- cpus-per-task = 4
+- ntask-per-norde = 6
 On a bien cpus-per-task x ntask-per-norde <= 24.
 Le nombre de noeuds doit être égal à 40 car 6x40 = 240 nprocs MPI
 Le nombre de procs qu'on utilisera au total sera de 960.
