@@ -454,24 +454,47 @@ but check Physics version 2142 and 2180
 - FCM_V1.2 revision 12  
 - Physics revision 2555 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH) 
 
-**Jupiter, Saturne, Uranus & Neptune [CURRENT VERSION]**
+**Jupiter, Saturne, Uranus & Neptune [OCCIGEN VERSION]**
 - XIOS revision 2319
 - ICOSAGCM revision (90f7138a60ebd3644fbbc42bc9dfa22923386385)
 - IOIPSL revision 453
 - FCM_V1.2 revision 12  
 - Physics revision 2655 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH) 
 
+**Jupiter, Saturne, Uranus & Neptune [IRENE VERSION]**
+- XIOS revision 2399
+- ICOSAGCM revision (4fbd393a9051fd9c1a5b662683f6ad8d0dc2867c)
+- IOIPSL revision 6234
+- FCM_V1.2 revision 12  
+- Physics revision 2842 (LMDZ.COMMON, LMDZ.GENERIC, ICOSA_LMDZ, ARCH) 
+
 ## B) Run 1D
 
 Pour une simulation 1D, 1 seul CPU suffit.
 
-To run:
+To run on Occigen:
 
 `sbatch job_mpi`
 
-To see evolution of your job:
+To run on Irene:
+
+`ccc_msub job_mpi`
+
+To see evolution of your job on Occigen:
 
 `squeue -u username`
+
+To see evolution of your job on Irene:
+
+`ccc_mpp -u username`
+
+To kill your job on Occigen:
+
+`scancel id_of_your_job`
+
+To kill your job on Irene:
+
+`ccc_mdel id_of_your_job`
 
 Une fois que votre simulation est fini, lancer le script python printapbp.py qui vous permettra d'obtenir les fichiers apbp.txt et temp_profile.txt nécessaires pour les simulations en 3D.
 
